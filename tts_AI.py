@@ -14,4 +14,3 @@ def ai_tts(text):
         voice_settings=VoiceSettings(stability=0.01, similarity_boost=1.0, style=0.0, use_speaker_boost=True)
     )
     play(audio)
-    print(text)
