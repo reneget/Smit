@@ -15,7 +15,7 @@ def date_now():
     date = str(datetime.date.today()).split('-')
     print(date)
     dt = pendulum.datetime(int(date[0]), int(date[1]), int(date[2]))
-    return dt.format('dddd, DD MMMM YYYY') + ' года'
+    return dt.format('dddd, DD MMMM YYYY') + ' года.'
 
 
 def time_now():
