@@ -3,8 +3,6 @@
 <div align="center">
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-![Status](https://img.shields.io/badge/Status-Active-success.svg)
 
 **Умный голосовой ассистент на русском языке с поддержкой множества команд**
 
@@ -164,7 +162,7 @@ sequenceDiagram
 
 1. **Клонируйте репозиторий**
    ```bash
-   git clone https://github.com/yourusername/Smit.git
+   git clone https://github.com/reneget/Smit.git
    cd Smit
    ```
 
@@ -183,10 +181,11 @@ sequenceDiagram
    - Модель `vosk-model-small-ru-0.22` уже включена в проект
    - Убедитесь, что папка `vosk-model-small-ru-0.22` находится в корне проекта
 
-5. **Настройте API ключ ElevenLabs** (опционально)
-   - Откройте `tts_AI.py`
-   - Замените `api_key` на ваш ключ от ElevenLabs
-   - Или используйте стандартный TTS (`tts.py`) без API ключа
+5. **Настройте API-ключи** (опционально)
+   - ElevenLabs: ключ задаётся в `tts_AI.py` (`api_key` или переменная
+     окружения `ELEVEN_API_KEY`)
+   - YandexGPT для модуля `YandexGPT.py`: ключ и folder id задаются там же
+   - Без внешних ключей работает базовый TTS `tts.py` (Windows SAPI)
 
 ---
 
@@ -277,6 +276,7 @@ Smit/
 | `main.py` | Главный цикл обработки команд | Python, pandas |
 | `stt.py` | Распознавание речи | Vosk, PyAudio |
 | `tts_AI.py` | AI синтез речи | ElevenLabs API |
+| `YandexGPT.py` | Запросы к YandexGPT Lite | YandexGPT Lite |
 | `tts.py` | Базовый синтез речи | Windows SAPI |
 | `commands.py` | Выполнение системных команд | os, webbrowser, AppOpener |
 | `CSV.py` | Управление базой команд | pandas, csv |
@@ -447,7 +447,8 @@ pipwin install pyaudio
 
 ## 📝 Лицензия
 
-Этот проект распространяется под лицензией MIT. См. файл `LICENSE` для подробностей.
+Файл `LICENSE` в репозитории отсутствует; условия использования не заданы
+явно. Если проект распространяется под MIT, добавьте файл `LICENSE`.
 
 ---
 
